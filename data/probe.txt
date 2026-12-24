@@ -1,0 +1,6 @@
+date: Thu Dec 24 13:56:24 UTC 2026
+https://www.aircairo.com/en-eg/flight-status -> 301 162 | <html><head><title>301 Moved Permanently</title></head><body><ce
+https://online.aircairo.com/booking/flight-status?lang=en -> 200 5996 | <!DOCTYPE html><html><head>    <noscript>        <title>Pardon
+https://www.nileair.com/ -> 200 145000 | <!DOCTYPE html><html dir="ltr" lang="en">    <head>        <meta ch
+https://book.nileair.com/plnext/NileAir/Override.action?UI_EMBEDDED_TRANSACTION=FlightStatusPopUp -> 200 5871 | <!DOCTYPE html><html><head>    <noscript>        <title>Pardon
+https://www.egyptair.com/en/fly/Pages/flight-status.aspx -> 200 340614 | <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www
