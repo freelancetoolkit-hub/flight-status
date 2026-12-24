@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-24T12:55:28Z",
-  "generated_at_cairo": "24 ديسمبر 2026، 2:55 م",
+  "generated_at": "2026-12-24T13:06:06Z",
+  "generated_at_cairo": "24 ديسمبر 2026، 3:06 م",
   "flights": [
     {
       "flight": "MS81",
@@ -10,7 +10,7 @@
       "date": "2026-12-24",
       "source_url": "https://www.egyptair.com/en/fly/Pages/flight-status.aspx",
       "ok": true,
-      "checked_at": "2026-12-24T12:55:17Z",
+      "checked_at": "2026-12-24T13:05:55Z",
       "error": null,
       "status_kind": "on_time",
       "status_label": "في الموعد",
@@ -21,10 +21,10 @@
       "to_airport": "مطار القاهرة الدولي",
       "sched_dep": "05:00",
       "sched_arr": "06:25",
-      "act_dep": "&nbsp;",
-      "act_arr": "&nbsp;",
+      "act_dep": "",
+      "act_arr": "",
       "found": true,
-      "last_ok_at": "2026-12-24T12:55:17Z",
+      "last_ok_at": "2026-12-24T13:05:55Z",
       "flight_display": "MS 081"
     },
     {
@@ -35,8 +35,8 @@
       "date": "2026-12-24",
       "source_url": "https://aircairo.com/en-eg/flight-status",
       "ok": false,
-      "checked_at": "2026-12-24T12:55:22Z",
-      "error": "إير كايرو: البحث عن الحالة محمي بـ reCAPTCHA ولا يمكن قراءته آلياً",
+      "checked_at": "2026-12-24T13:06:00Z",
+      "error": "موقع إير كايرو يمنع القراءة الآلية (الاستعلام محمي بـ reCAPTCHA)",
       "error_code": "aircairo_captcha"
     },
     {
@@ -47,8 +47,8 @@
       "date": "2026-12-24",
       "source_url": "https://www.nileair.com/",
       "ok": false,
-      "checked_at": "2026-12-24T12:55:25Z",
-      "error": "النيل للطيران: جدار حماية Imperva يرفض القراءة الآلية",
+      "checked_at": "2026-12-24T13:06:03Z",
+      "error": "موقع النيل للطيران يمنع القراءة الآلية (جدار حماية Imperva)",
       "error_code": "nileair_bot_wall"
     }
   ]
