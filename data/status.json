@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-24T14:40:23Z",
-  "generated_at_cairo": "24 ديسمبر 2026، 4:40 م",
+  "generated_at": "2026-12-24T15:30:21Z",
+  "generated_at_cairo": "24 ديسمبر 2026، 5:30 م",
   "flights": [
     {
       "flight": "MS81",
@@ -10,7 +10,7 @@
       "date": "2026-12-24",
       "source_url": "https://www.egyptair.com/en/fly/Pages/flight-status.aspx",
       "ok": true,
-      "checked_at": "2026-12-24T14:40:11Z",
+      "checked_at": "2026-12-24T15:30:09Z",
       "error": null,
       "status_kind": "on_time",
       "status_label": "في الموعد",
@@ -24,7 +24,7 @@
       "act_dep": "",
       "act_arr": "",
       "found": true,
-      "last_ok_at": "2026-12-24T14:40:11Z",
+      "last_ok_at": "2026-12-24T15:30:09Z",
       "flight_display": "MS 081"
     },
     {
@@ -35,10 +35,9 @@
       "date": "2026-12-24",
       "source_url": "https://aircairo.com/en-eg/flight-status",
       "ok": false,
+      "checked_at": "2026-12-24T15:30:15Z",
+      "error": "موقع إير كايرو يمنع القراءة الآلية (الاستعلام محمي بـ reCAPTCHA)",
       "source_note": "browser",
-      "checked_at": "2026-12-24T14:40:31Z",
-      "last_ok_at": "2026-12-24T14:40:31Z",
-      "error": null,
       "status_kind": "delayed",
       "status_label": "متأخرة (تقدير الشركة)",
       "status_raw": "وصول +35 د",
@@ -53,7 +52,8 @@
       "act_dep": "",
       "act_arr": "",
       "found": true,
-      "flight_display": "SM 098"
+      "last_ok_at": "2026-12-24T14:40:31Z",
+      "error_code": "aircairo_captcha"
     },
     {
       "flight": "NP81",
@@ -63,10 +63,9 @@
       "date": "2026-12-24",
       "source_url": "https://www.nileair.com/",
       "ok": false,
+      "checked_at": "2026-12-24T15:30:18Z",
+      "error": "موقع النيل للطيران يمنع القراءة الآلية (جدار حماية Imperva)",
       "source_note": "browser",
-      "checked_at": "2026-12-24T14:42:58Z",
-      "last_ok_at": "2026-12-24T14:42:58Z",
-      "error": null,
       "status_kind": "departed",
       "status_label": "أقلعت",
       "status_raw": "هبوط غير مؤكد",
@@ -81,7 +80,8 @@
       "act_dep": "06:49",
       "act_arr": "",
       "found": true,
-      "flight_display": "NP 081"
+      "last_ok_at": "2026-12-24T14:42:58Z",
+      "error_code": "nileair_bot_wall"
     }
   ]
 }
