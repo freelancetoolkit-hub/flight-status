@@ -285,9 +285,9 @@ main{padding:26px 0 46px}
           '<div><b>الحالة تُقرأ يدوياً من موقع الشركة</b><span>' + esc(f.error || 'موقع الشركة يمنع القراءة الآلية.') + '</span></div></div>' +
         '<div class="card-foot"><span>لم ينجح أي فحص آلي بعد</span>' +
           '<a href="' + esc(f.source_url) + '" target="_blank" rel="noopener">افتح صفحة الشركة ↗</a></div>' +
-        '<button class="btn-browser" type="button" data-browser-refresh="' + esc(f.flight) + '">' +
-          svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 16) + ' اقرأ الحالة الآن بالمتصفح</button>' +
-        '<p class="browser-note">قراءة واحدة عند الطلب، لا تعمل تلقائياً.</p>' +
+        '<a class="btn-browser" href="https://wa.me/201019292103?text=%D9%85%D8%AD%D8%AA%D8%A7%D8%AC+%D8%AD%D8%A7%D9%84%D8%A9+%D8%B1%D8%AD%D9%84%D8%A7%D8%AA+%D8%A5%D9%8A%D8%B1+%D9%83%D8%A7%D9%8A%D8%B1%D9%88+%D9%88%D8%A7%D9%84%D9%86%D9%8A%D9%84+%D9%84%D9%84%D8%B7%D9%8A%D8%B1%D8%A7%D9%86+%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%B1%D8%AF%D8%A9+%D9%85%D9%86+%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9." target="_blank" rel="noopener">' +
+          svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 16) + ' اطلب قراءة الحالة الآن</a>' +
+        '<p class="browser-note">تُقرأ من متصفح حقيقي عند الطلب، وتظهر هنا مع وقتها.</p>' +
       '</article>';
     }
 
@@ -344,9 +344,6 @@ main{padding:26px 0 46px}
       setText('mTotal', '0'); setText('mAir', '0'); setText('mLate', '0');
     } else {
       cards.innerHTML = flights.map(card).join('');
-      Array.prototype.forEach.call(cards.querySelectorAll('[data-browser-refresh]'), function (btn) {
-        btn.addEventListener('click', function () { browserRefresh(btn); });
-      });
       var air = flights.filter(function (f) { return f.ok && f.status_kind === 'in_air'; }).length;
       var late = flights.filter(function (f) { return f.ok && (f.status_kind === 'delayed' || f.status_kind === 'cancelled'); }).length;
       setText('mTotal', String(flights.length));
@@ -377,49 +374,6 @@ main{padding:26px 0 46px}
         document.getElementById('liveChip').classList.add('stale');
       })
       .finally(function () { if (icon) icon.classList.remove('spin'); });
-  }
-
-  function browserRefresh(btn) {
-    var token = localStorage.getItem('flight_status_gh_token_v1');
-    if (!token) {
-      btn.textContent = 'أضف المفتاح أولاً من صفحة الإدارة';
-      setTimeout(function () { location.href = 'add.html'; }, 900);
-      return;
-    }
-    btn.disabled = true;
-    btn.textContent = 'جارٍ تشغيل القراءة بالمتصفح…';
-    fetch('https://api.github.com/repos/freelancetoolkit-hub/flight-status/actions/workflows/browser-check.yml/dispatches', {
-      method: 'POST',
-      headers: {
-        'Authorization': 'Bearer ' + token,
-        'Accept': 'application/vnd.github+json',
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ ref: 'main' })
-    }).then(function (r) {
-      if (r.status === 401 || r.status === 403) throw new Error('المفتاح لا يملك صلاحية Actions: Read and write');
-      if (r.status === 404) throw new Error('لم أجد سير العمل — تأكد من اسم المستودع في المفتاح');
-      if (r.status !== 204 && !r.ok) throw new Error('رفض GitHub الطلب (' + r.status + ')');
-      btn.textContent = 'تم إرسال الطلب — النتيجة تظهر خلال دقيقة أو دقيقتين';
-      pollStatus(0);
-    }).catch(function (err) {
-      btn.disabled = false;
-      btn.textContent = err.message;
-    });
-  }
-
-  function pollStatus(attempt) {
-    if (attempt > 8) return;
-    setTimeout(function () {
-      fetch('data/status.json?t=' + Date.now(), {cache: 'no-store'})
-        .then(function (r) { return r.json(); })
-        .then(function (data) {
-          render(data);
-          var fresh = data && data.browser_checked_at && (Date.now() - Date.parse(data.browser_checked_at) < 180000);
-          if (!fresh) pollStatus(attempt + 1);
-        })
-        .catch(function () { pollStatus(attempt + 1); });
-    }, 20000);
   }
 
   document.getElementById('refreshBtn').addEventListener('click', function () { load(true); });
