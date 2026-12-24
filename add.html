@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1a2f">
+<title>إضافة رحلة | حالة الرحلات</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d1a2f;--gold:#d3a956;--gold-soft:#f0d9a3;--cream:#f5f3ee;--paper:#fff;--ink:#14233a;
+  --muted:#6b7a90;--line:#e4e8ef;--ok:#177a52;--ok-bg:#e6f4ed;--err:#a32222;--err-bg:#fbe9e9;
+  --shadow:0 14px 38px rgba(16,34,58,.07)}
+*{box-sizing:border-box}
+html{background:var(--cream);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'Cairo',Tahoma,Arial,sans-serif;line-height:1.7}
+a{color:#8a6a1f}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header.top{background:radial-gradient(900px 320px at 85% -120px,#1d3760 0%,transparent 62%),var(--navy);
+  color:#fff;border-bottom:3px solid var(--gold);position:relative;overflow:hidden}
+header.top:after{content:"";position:absolute;inset:auto -120px -240px auto;width:460px;height:460px;
+  border:1px solid rgba(255,255,255,.07);border-radius:50%;box-shadow:0 0 0 50px rgba(255,255,255,.03),0 0 0 100px rgba(255,255,255,.02)}
+.top-in{position:relative;z-index:1;padding:20px 0 24px}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(160deg,var(--gold),#b98f3f);
+  display:grid;place-items:center;flex:none;box-shadow:0 8px 18px rgba(0,0,0,.22)}
+.mark svg{width:22px;height:22px;fill:#0d1a2f}
+.brand b{display:block;font-size:14px}
+.brand small{display:block;color:#a9b7c9;font-size:11.5px;margin-top:-2px}
+h1{margin:18px 0 4px;font-size:clamp(23px,3.6vw,31px);font-weight:800}
+.lead{margin:0;color:#c3cddb;font-size:13.5px;max-width:560px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--gold-soft);font-size:12.5px;
+  text-decoration:none;font-weight:700;margin-top:12px}
+main{padding:22px 0 40px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);margin-bottom:14px}
+.panel h2{margin:0 0 4px;font-size:17px;font-weight:800}
+.panel p.hint{margin:0 0 16px;color:var(--muted);font-size:12.5px;line-height:1.8}
+label.fld{display:block;font-size:12.5px;font-weight:700;margin:0 0 6px;color:#31425c}
+input,select{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1px solid #d7dfea;
+  border-radius:13px;background:#fbfcfe;color:var(--ink);min-height:50px}
+input:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(211,169,86,.18);background:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:13px;
+  padding:13px 20px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;min-height:50px;width:100%}
+.btn-gold{background:var(--gold);color:#12203a;box-shadow:0 10px 22px rgba(211,169,86,.26)}
+.btn-gold:hover{filter:brightness(1.05)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:#16283f}
+.btn-line{background:#fff;border:1px solid #d7dfea;color:#31425c;font-size:13px;min-height:44px;padding:9px 14px;width:auto}
+.btn[disabled]{opacity:.6;cursor:default;box-shadow:none}
+.msg{border-radius:13px;padding:12px 14px;font-size:13.5px;font-weight:600;margin-top:12px;display:none;line-height:1.7}
+.msg.show{display:block}
+.msg.ok{background:var(--ok-bg);color:var(--ok);border:1px solid #cfe9dd}
+.msg.err{background:var(--err-bg);color:var(--err);border:1px solid #f3d2d2}
+.steps{margin:0;padding-inline-start:18px;font-size:12.5px;color:#4a5a70;line-height:2}
+.steps b{color:var(--ink)}
+code{background:#f1f4f9;border:1px solid #e3e9f1;border-radius:6px;padding:1px 6px;font-size:12px;direction:ltr;display:inline-block}
+.token-state{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  background:#f6faf7;border:1px solid #d9ece1;border-radius:13px;padding:12px 14px;font-size:13px;color:#1d6b4b;font-weight:700}
+.flights{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.frow{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fbfcfe}
+.frow .code{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12.5px;flex:none}
+.frow .code[data-a="MS"]{background:#0a2a66}.frow .code[data-a="SM"]{background:#c8102e}.frow .code[data-a="NP"]{background:#0b63a5}
+.frow .meta{flex:1;min-width:0}
+.frow .meta b{display:block;font-size:15px;direction:ltr;text-align:right}
+.frow .meta span{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
+.frow button{background:#fff;border:1px solid #e6d3d3;color:#a32222;border-radius:11px;padding:8px 12px;
+  font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;min-height:40px}
+.frow button:hover{background:#fdf3f3}
+.empty-list{color:var(--muted);font-size:13px;text-align:center;padding:16px 0}
+.note{font-size:11.5px;color:var(--muted);line-height:1.9;margin-top:10px}
+.foot{padding:6px 0 36px;color:var(--muted);font-size:11.5px;text-align:center;line-height:1.9}
+@media (max-width:560px){.grid2{grid-template-columns:1fr}.panel{padding:16px;border-radius:18px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.5 15.4 13.9 11V4.2a1.9 1.9 0 0 0-3.8 0V11l-7.6 4.4v1.9l7.6-2.3v4.3l-2 1.5v1.5l2.9-.8 2.9.8v-1.5l-2-1.5v-4.3l7.6 2.3z"/></svg></span>
+      <span><b>محمود شحاته</b><small>إدارة الرحلات المتابعة</small></span>
+    </div>
+    <h1>إضافة رحلة أو حذفها</h1>
+    <p class="lead">اكتب رقم الرحلة واختر تاريخها. تُحفظ في مستودع الموقع، وتظهر في الصفحة الرئيسية مع أول تحديث تلقائي.</p>
+    <a class="back" href="index.html">→ رجوع إلى صفحة الحالة</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <!-- التوكن -->
+    <section class="panel" id="tokenPanel">
+      <h2>ربط الصفحة بالمستودع (مرة واحدة)</h2>
+      <p class="hint">لإضافة الرحلات وحذفها تحتاج مفتاحاً خاصاً تنشئه بنفسك من GitHub، ويُحفظ في هذا المتصفح فقط.
+        لا يظهر مرة أخرى بعد الحفظ، ولا يُرسل إلى أي جهة غير GitHub.</p>
+      <div id="tokenForm">
+        <ol class="steps">
+          <li>افتح GitHub من المتصفح، ثم <b>Settings</b> ← <b>Developer settings</b> ← <b>Personal access tokens</b> ← <b>Fine-grained tokens</b>.</li>
+          <li><b>Generate new token</b>: اختر <b>Repository access</b> ← <b>Only select repositories</b> ← <code>freelancetoolkit-hub/flight-status</code>.</li>
+          <li>في <b>Permissions</b> ← <b>Repository permissions</b> اجعل <b>Contents</b> = <b>Read and write</b>، ثم <b>Generate token</b>.</li>
+          <li>انسخ المفتاح والصقه هنا.</li>
+        </ol>
+        <div style="margin-top:14px">
+          <label class="fld" for="tokenInput">المفتاح (Token)</label>
+          <input id="tokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
+        </div>
+        <div style="margin-top:12px">
+          <button class="btn btn-navy" id="saveToken">حفظ المفتاح</button>
+        </div>
+      </div>
+      <div id="tokenSaved" style="display:none">
+        <div class="token-state">
+          <span>✓ المفتاح محفوظ على هذا المتصفح</span>
+          <button class="btn btn-line" id="clearToken">حذف المفتاح من المتصفح</button>
+        </div>
+      </div>
+      <div class="msg" id="tokenMsg"></div>
+    </section>
+
+    <!-- إضافة -->
+    <section class="panel" id="addPanel" style="display:none">
+      <h2>إضافة رحلة</h2>
+      <p class="hint">الشركات المدعومة: مصر للطيران <b>MS</b> · إير كايرو <b>SM</b> · النيل للطيران <b>NP</b>.</p>
+      <form id="addForm" novalidate>
+        <div class="grid2">
+          <div>
+            <label class="fld" for="flightInput">رقم الرحلة</label>
+            <input id="flightInput" type="text" inputmode="text" autocomplete="off" spellcheck="false"
+                   placeholder="MS81" style="direction:ltr;text-align:right">
+          </div>
+          <div>
+            <label class="fld" for="dateInput">تاريخ الرحلة</label>
+            <input id="dateInput" type="date">
+          </div>
+        </div>
+        <div style="margin-top:14px">
+          <button class="btn btn-gold" id="addBtn" type="submit">إضافة الرحلة</button>
+        </div>
+      </form>
+      <div class="msg" id="addMsg"></div>
+    </section>
+
+    <!-- القائمة -->
+    <section class="panel" id="listPanel" style="display:none">
+      <h2>الرحلات المتابعة الآن</h2>
+      <p class="hint" id="listHint">تُقرأ من ملف <code>flights.json</code> في المستودع.</p>
+      <ul class="flights" id="flightList"><li class="empty-list">جارٍ التحميل…</li></ul>
+      <div class="msg" id="listMsg"></div>
+    </section>
+
+    <div class="foot">
+      كل تعديل يُسجَّل في مستودع <code>freelancetoolkit-hub/flight-status</code>.
+      الحالة تُحدَّث تلقائياً من مواقع الشركات كل عشر دقائق تقريباً.
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  var OWNER = 'freelancetoolkit-hub';
+  var REPO = 'flight-status';
+  var BRANCH = 'main';
+  var PATH = 'flights.json';
+  var API = 'https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/' + PATH;
+  var TOKEN_KEY = 'flight_status_gh_token_v1';
+  var NAMES = { MS: 'مصر للطيران', SM: 'إير كايرو', NP: 'النيل للطيران' };
+  var AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+  var state = { token: null, sha: null, flights: [] };
+
+  function $(id) { return document.getElementById(id); }
+  function showMsg(el, text, ok) {
+    el.textContent = text;
+    el.className = 'msg show ' + (ok ? 'ok' : 'err');
+  }
+  function hideMsg(el) { el.className = 'msg'; el.textContent = ''; }
+
+  function b64encodeUtf8(str) {
+    var bytes = new TextEncoder().encode(str);
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function b64decodeUtf8(b64) {
+    var bin = atob(b64.replace(/\s/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function cairoToday() {
+    var parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    return parts;
+  }
+  function arDate(iso) {
+    if (!iso) return '';
+    var p = iso.split('-');
+    if (p.length !== 3) return iso;
+    return Number(p[2]) + ' ' + AR_MONTHS[Number(p[1]) - 1] + ' ' + p[0];
+  }
+
+  function apiGet() {
+    return fetch(API + '?ref=' + BRANCH + '&t=' + Date.now(), {
+      headers: { 'Authorization': 'Bearer ' + state.token, 'Accept': 'application/vnd.github+json' },
+      cache: 'no-store'
+    }).then(function (r) {
+      if (r.status === 401) throw new Error('المفتاح غير صحيح أو منتهي. احذفه وأدخل مفتاحاً جديداً.');
+      if (r.status === 404) throw new Error('لم أجد ملف الرحلات في المستودع. تأكد أن المفتاح يخص مستودع flight-status وأن Contents عليه Read and write.');
+      if (!r.ok) throw new Error('خطأ من GitHub: ' + r.status);
+      return r.json();
+    });
+  }
+
+  function apiPut(contentStr, sha, message) {
+    return fetch(API, {
+      method: 'PUT',
+      headers: {
+        'Authorization': 'Bearer ' + state.token,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        message: message,
+        content: b64encodeUtf8(contentStr),
+        sha: sha,
+        branch: BRANCH
+      })
+    }).then(function (r) {
+      if (r.status === 409) throw new Error('تغيّر الملف من مكان آخر. أعد المحاولة.');
+      if (r.status === 401 || r.status === 403) throw new Error('المفتاح لا يملك صلاحية الكتابة على Contents.');
+      if (!r.ok) return r.text().then(function (t) { throw new Error('فشل الحفظ (' + r.status + '): ' + t.slice(0, 160)); });
+      return r.json();
+    });
+  }
+
+  function refreshList() {
+    var list = $('flightList');
+    return apiGet().then(function (data) {
+      var json = JSON.parse(b64decodeUtf8(data.content));
+      state.sha = data.sha;
+      state.flights = json.flights || [];
+      if (!state.flights.length) {
+        list.innerHTML = '<li class="empty-list">لا توجد رحلات بعد. أضف أول رحلة من الأعلى.</li>';
+      } else {
+        list.innerHTML = state.flights.map(function (f, i) {
+          var code = (f.flight || '').slice(0, 2).toUpperCase();
+          return '<li class="frow">' +
+            '<span class="code" data-a="' + code + '">' + code + '</span>' +
+            '<span class="meta"><b>' + f.flight + '</b><span>' + (NAMES[code] || '') + ' · ' + arDate(f.date) + '</span></span>' +
+            '<button type="button" data-i="' + i + '">حذف</button>' +
+            '</li>';
+        }).join('');
+        Array.prototype.forEach.call(list.querySelectorAll('button[data-i]'), function (btn) {
+          btn.addEventListener('click', function () { removeFlight(Number(btn.getAttribute('data-i'))); });
+        });
+      }
+      return json;
+    }).catch(function (err) {
+      list.innerHTML = '<li class="empty-list">تعذّر تحميل القائمة.</li>';
+      showMsg($('listMsg'), err.message, false);
+      throw err;
+    });
+  }
+
+  function removeFlight(index) {
+    var f = state.flights[index];
+    if (!f) return;
+    if (!confirm('حذف الرحلة ' + f.flight + ' من المتابعة؟')) return;
+    var next = { updated_at: new Date().toISOString().replace(/\.\d+Z$/, 'Z'), flights: state.flights.slice() };
+    next.flights.splice(index, 1);
+    showMsg($('listMsg'), 'جارٍ الحذف…', true);
+    apiPut(JSON.stringify(next, null, 2) + '\n', state.sha, 'حذف الرحلة ' + f.flight)
+      .then(function () {
+        showMsg($('listMsg'), 'تم حذف ' + f.flight + '. ستختفي من الصفحة الرئيسية مع التحديث القادم.', true);
+        return refreshList();
+      })
+      .catch(function (err) { showMsg($('listMsg'), err.message, false); });
+  }
+
+  function addFlight(ev) {
+    ev.preventDefault();
+    hideMsg($('addMsg'));
+    var raw = ($('flightInput').value || '').toUpperCase().replace(/\s+/g, '');
+    var date = $('dateInput').value;
+    var m = raw.match(/^([A-Z]{2})(\d{1,4})$/);
+    if (!m) { showMsg($('addMsg'), 'رقم الرحلة غير صحيح. اكتبه مثل MS81 أو SM98 أو NP81.', false); return; }
+    var code = m[1], number = String(Number(m[2]));
+    if (!NAMES[code]) { showMsg($('addMsg'), 'الشركة ' + code + ' غير مدعومة حالياً. المدعوم: MS و SM و NP.', false); return; }
+    if (!date) { showMsg($('addMsg'), 'اختر تاريخ الرحلة.', false); return; }
+    var flight = code + number;
+    var btn = $('addBtn');
+    btn.disabled = true;
+    showMsg($('addMsg'), 'جارٍ الحفظ…', true);
+    apiGet().then(function (data) {
+      var json = JSON.parse(b64decodeUtf8(data.content));
+      var flights = json.flights || [];
+      var dup = flights.some(function (f) {
+        return (f.flight || '').toUpperCase().replace(/\s+/g, '') === flight && f.date === date;
+      });
+      if (dup) throw new Error('الرحلة ' + flight + ' بتاريخ ' + arDate(date) + ' مضافة بالفعل.');
+      flights.push({ flight: flight, date: date });
+      var next = { updated_at: new Date().toISOString().replace(/\.\d+Z$/, 'Z'), flights: flights };
+      return apiPut(JSON.stringify(next, null, 2) + '\n', data.sha, 'إضافة الرحلة ' + flight + ' بتاريخ ' + date);
+    }).then(function () {
+      showMsg($('addMsg'), 'تمت إضافة ' + flight + ' بتاريخ ' + arDate(date) + '. ستظهر في الصفحة الرئيسية خلال دقائق مع أول تحديث.', true);
+      $('flightInput').value = '';
+      return refreshList();
+    }).catch(function (err) {
+      showMsg($('addMsg'), err.message, false);
+    }).then(function () { btn.disabled = false; });
+  }
+
+  function startSession() {
+    $('tokenPanel').querySelector('#tokenForm').style.display = 'none';
+    $('tokenSaved').style.display = 'block';
+    $('addPanel').style.display = 'block';
+    $('listPanel').style.display = 'block';
+    $('dateInput').value = cairoToday();
+    refreshList().catch(function () {});
+  }
+
+  $('saveToken').addEventListener('click', function () {
+    var value = ($('tokenInput').value || '').trim();
+    if (!value) { showMsg($('tokenMsg'), 'الصق المفتاح أولاً.', false); return; }
+    state.token = value;
+    apiGet().then(function () {
+      localStorage.setItem(TOKEN_KEY, value);
+      $('tokenInput').value = '';
+      hideMsg($('tokenMsg'));
+      startSession();
+    }).catch(function (err) {
+      state.token = null;
+      showMsg($('tokenMsg'), err.message, false);
+    });
+  });
+
+  $('clearToken').addEventListener('click', function () {
+    localStorage.removeItem(TOKEN_KEY);
+    state.token = null;
+    $('tokenSaved').style.display = 'none';
+    $('tokenPanel').querySelector('#tokenForm').style.display = 'block';
+    $('addPanel').style.display = 'none';
+    $('listPanel').style.display = 'none';
+  });
+
+  $('addForm').addEventListener('submit', addFlight);
+  $('flightInput').addEventListener('input', function () { this.value = this.value.toUpperCase(); });
+
+  var saved = localStorage.getItem(TOKEN_KEY);
+  if (saved) { state.token = saved; startSession(); }
+  else { $('dateInput').value = cairoToday(); }
+})();
+</script>
+</body>
+</html>

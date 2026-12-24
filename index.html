@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1a2f">
+<title>حالة الرحلات | محمود شحاته</title>
+<meta name="description" content="متابعة حالة الرحلات المباشرة لمصر للطيران وإير كايرو والنيل للطيران — إعداد محمود شحاته.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0d1a2f; --navy-2:#13243f; --gold:#d3a956; --gold-soft:#f0d9a3;
+  --cream:#f5f3ee; --paper:#ffffff; --ink:#14233a; --muted:#6b7a90; --line:#e4e8ef;
+  --ok:#177a52; --ok-bg:#e6f4ed; --air:#1c5fae; --air-bg:#e7f0fb;
+  --late:#9a6a00; --late-bg:#fdf3d9; --cancel:#a32222; --cancel-bg:#fbe9e9;
+  --land:#3d4d60; --land-bg:#eef1f5; --sched:#4b5b70; --sched-bg:#eef2f7;
+  --shadow:0 14px 38px rgba(16,34,58,.07);
+}
+*{box-sizing:border-box}
+html{background:var(--cream);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'Cairo',Tahoma,Arial,sans-serif;
+  line-height:1.7;font-variant-numeric:lining-nums}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* ===== الترويسة ===== */
+header.top{background:radial-gradient(1200px 420px at 85% -140px,#1d3760 0%,transparent 62%),var(--navy);
+  color:#fff;position:relative;overflow:hidden;border-bottom:3px solid var(--gold)}
+header.top:after{content:"";position:absolute;inset:auto -140px -260px auto;width:520px;height:520px;
+  border:1px solid rgba(255,255,255,.07);border-radius:50%;
+  box-shadow:0 0 0 56px rgba(255,255,255,.035),0 0 0 112px rgba(255,255,255,.02)}
+.top-in{position:relative;z-index:1;padding:26px 0 30px}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:46px;height:46px;border-radius:14px;background:linear-gradient(160deg,var(--gold),#b98f3f);
+  display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.25);flex:none}
+.mark svg{width:24px;height:24px;fill:#0d1a2f}
+.brand b{display:block;font-size:15px;font-weight:700;letter-spacing:.2px}
+.brand small{display:block;color:#a9b7c9;font-size:12px;margin-top:-2px}
+.hero{margin-top:22px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--gold-soft);font-size:12px;
+  font-weight:700;letter-spacing:.4px}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:block}
+.hero h1{margin:8px 0 6px;font-size:clamp(28px,4.4vw,44px);line-height:1.3;font-weight:800;letter-spacing:-.2px}
+.hero p{margin:0;color:#c3cddb;font-size:15px;max-width:640px}
+.live{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}
+.pill-live{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:8px 14px;font-size:13px;color:#e8eef5}
+.pill-live .dot{width:8px;height:8px;border-radius:50%;background:#4fd18b;box-shadow:0 0 0 4px rgba(79,209,139,.18)}
+.pill-live.stale .dot{background:#e8b04b;box-shadow:0 0 0 4px rgba(232,176,75,.18)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.28);
+  background:transparent;color:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:13px;
+  font-weight:700;cursor:pointer;text-decoration:none;min-height:40px}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn-gold{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--gold);color:#12203a;
+  border-radius:999px;padding:9px 18px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;
+  text-decoration:none;min-height:40px;box-shadow:0 8px 18px rgba(211,169,86,.28)}
+.btn-gold:hover{filter:brightness(1.05)}
+
+/* ===== الأرقام السريعة ===== */
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:-22px 0 0;position:relative;z-index:2}
+.metric{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.metric span{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
+.metric strong{display:block;font-size:23px;font-weight:800;margin-top:2px;letter-spacing:-.3px}
+
+main{padding:26px 0 46px}
+.head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:0 0 14px;flex-wrap:wrap}
+.head-row h2{margin:0;font-size:20px;font-weight:800}
+.head-row .sub{margin:2px 0 0;color:var(--muted);font-size:12.5px}
+.link-add{color:#8a6a1f;font-size:13px;font-weight:700;text-decoration:none;border-bottom:1px dashed #cbb37e;padding-bottom:1px}
+
+/* ===== بطاقة الرحلة ===== */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px 18px 16px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--accent,#cbd4e1)}
+.card[data-airline="MS"]{--accent:#0a2a66}
+.card[data-airline="SM"]{--accent:#c8102e}
+.card[data-airline="NP"]{--accent:#0b63a5}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.airline{display:flex;align-items:center;gap:9px;min-width:0}
+.airline .code{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:800;
+  font-size:13px;color:#fff;background:var(--accent,#33465f);letter-spacing:.3px;flex:none}
+.airline .name{font-size:13px;font-weight:700;line-height:1.35}
+.airline .name small{display:block;color:var(--muted);font-weight:600;font-size:11px}
+.flightno{text-align:left;flex:none}
+.flightno b{display:block;font-size:19px;font-weight:800;letter-spacing:.4px;direction:ltr}
+.flightno span{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
+
+.route{display:flex;align-items:center;gap:10px;background:#f8f9fc;border:1px solid #edf0f6;
+  border-radius:14px;padding:11px 13px}
+.route .end{min-width:0;flex:1}
+.route .end b{display:block;font-size:15px;font-weight:800;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.route .end small{display:block;color:var(--muted);font-size:11px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.route .end.to{text-align:left}
+.route .arrow{flex:none;color:#9aa8bb}
+
+.times{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.time{background:#fbfbfd;border:1px solid #eef1f6;border-radius:13px;padding:10px 12px}
+.time .lbl{font-size:11px;color:var(--muted);font-weight:700}
+.time .big{font-size:22px;font-weight:800;letter-spacing:-.4px;direction:ltr;text-align:right}
+.time .sub{font-size:11.5px;color:#7b8a9e;font-weight:600}
+.time .sub b{color:var(--ink);font-weight:700}
+
+.status{display:flex;align-items:center;gap:10px;border-radius:14px;padding:12px 14px;
+  font-size:16px;font-weight:800;border:1px solid transparent}
+.status .ico{width:22px;height:22px;flex:none}
+.status[data-kind="on_time"]{background:var(--ok-bg);color:var(--ok);border-color:#cfe9dd}
+.status[data-kind="in_air"]{background:var(--air-bg);color:var(--air);border-color:#d3e4f8}
+.status[data-kind="landed"]{background:var(--land-bg);color:var(--land);border-color:#dde4ec}
+.status[data-kind="delayed"]{background:var(--late-bg);color:var(--late);border-color:#f2e2b6}
+.status[data-kind="cancelled"]{background:var(--cancel-bg);color:var(--cancel);border-color:#f3d2d2}
+.status[data-kind="scheduled"]{background:var(--sched-bg);color:var(--sched);border-color:#dde5ef}
+.status[data-kind="unknown"]{background:#f1f3f6;color:#5b6a7d;border-color:#e2e7ee}
+.status .raw{font-size:11px;font-weight:600;opacity:.75;margin-inline-start:auto;direction:ltr}
+
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  border-top:1px solid #eef1f6;padding-top:10px;font-size:11.5px;color:var(--muted)}
+.card-foot a{color:#8a6a1f;font-weight:700;text-decoration:none}
+.card-foot a:hover{text-decoration:underline}
+.warn{display:flex;gap:9px;align-items:flex-start;background:#fff8e8;border:1px solid #f3e3bb;
+  border-radius:12px;padding:9px 11px;font-size:12px;color:#7c5b06;line-height:1.6}
+.warn svg{flex:none;margin-top:2px}
+
+.empty{background:var(--paper);border:1px dashed #cfd8e5;border-radius:20px;padding:34px 22px;text-align:center}
+.empty h3{margin:0 0 6px;font-size:18px}
+.empty p{margin:0 0 16px;color:var(--muted);font-size:13.5px}
+.foot{padding:24px 0 40px;color:var(--muted);font-size:12px;text-align:center;line-height:1.9}
+.foot b{color:var(--ink)}
+.foot a{color:#8a6a1f;text-decoration:none;font-weight:700}
+.skeleton{background:linear-gradient(90deg,#eef1f6 25%,#f6f8fb 37%,#eef1f6 63%);
+  background-size:400% 100%;animation:sh 1.3s ease infinite;border-radius:10px}
+@keyframes sh{0%{background-position:100% 50%}100%{background-position:0 50%}}
+.spin{animation:sp .9s linear infinite;transform-origin:50% 50%}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (max-width:760px){
+  .metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .metric{padding:11px 12px;border-radius:14px}
+  .metric strong{font-size:19px}
+  .metric span{font-size:10.5px}
+  .cards{grid-template-columns:1fr}
+  .card{padding:16px;border-radius:18px}
+  .time .big{font-size:20px}
+  .status{font-size:15px}
+  .top-in{padding:20px 0 26px}
+  .hero h1{font-size:27px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M21.5 15.4 13.9 11V4.2a1.9 1.9 0 0 0-3.8 0V11l-7.6 4.4v1.9l7.6-2.3v4.3l-2 1.5v1.5l2.9-.8 2.9.8v-1.5l-2-1.5v-4.3l7.6 2.3z"/></svg>
+      </span>
+      <span>
+        <b>محمود شحاته</b>
+        <small>متابعة الرحلات — شيبن الكوم</small>
+      </span>
+    </div>
+
+    <div class="hero">
+      <span class="eyebrow"><i></i> حالة مباشرة من مواقع الشركات</span>
+      <h1>حالة الرحلات</h1>
+      <p>مصر للطيران · إير كايرو · النيل للطيران — تُقرأ الحالة من الموقع الرسمي لكل شركة، بلا أسعار.</p>
+      <div class="live">
+        <span class="pill-live" id="liveChip"><span class="dot"></span><span id="liveText">جارٍ تحميل آخر تحديث…</span></span>
+        <button class="btn-ghost" id="refreshBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" id="refreshIcon"><path d="M21 12a9 9 0 1 1-3.5-7.1"/><path d="M21 3v6h-6"/></svg>
+          تحديث الآن
+        </button>
+        <a class="btn-gold" href="add.html">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          إضافة رحلة
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="metrics">
+    <div class="metric"><span>رحلات متابعة</span><strong id="mTotal">—</strong></div>
+    <div class="metric"><span>في الجو الآن</span><strong id="mAir">—</strong></div>
+    <div class="metric"><span>تأخير أو إلغاء</span><strong id="mLate">—</strong></div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <h2>الرحلات المتابعة</h2>
+        <p class="sub" id="subLine">كل رحلة تُفحص من موقع شركتها، والحالة تُحدَّث تلقائياً كل عشر دقائق تقريباً.</p>
+      </div>
+      <a class="link-add" href="add.html">إضافة أو حذف رحلة</a>
+    </div>
+    <div class="cards" id="cards">
+      <div class="card"><div class="skeleton" style="height:120px"></div></div>
+      <div class="card"><div class="skeleton" style="height:120px"></div></div>
+    </div>
+  </div>
+</main>
+
+<div class="wrap">
+  <div class="foot">
+    <b>إعداد وتشغيل: محمود شحاته</b> — شيبن الكوم، مصر<br>
+    الحالة تُقرأ من الموقع الرسمي لكل شركة كل عشر دقائق حسب جدولة GitHub، ولا تُعرض أسعار في هذه الصفحة.<br>
+    <a href="add.html">إدارة الرحلات</a> · <a href="https://freelancetoolkit-hub.github.io/flights/">متابعة أسعار الرحلات</a>
+  </div>
+</div>
+
+<script>
+(function () {
+  var ICONS = {
+    on_time: '<path d="M20 6 9 17l-5-5"/>',
+    scheduled: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    in_air: '<path d="M2 16l20-6-3 6 3 4-20-4z"/>',
+    landed: '<path d="M3 20h18"/><path d="M5 16l14-4-2 4z"/>',
+    delayed: '<circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5h.01"/>',
+    cancelled: '<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
+    unknown: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 17h.01"/>'
+  };
+  var AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+  function svg(path, size) {
+    return '<svg class="ico" width="' + (size||22) + '" height="' + (size||22) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + path + '</svg>';
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+  function arabicDate(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    var parts = new Intl.DateTimeFormat('en-GB', {timeZone:'Africa/Cairo', day:'2-digit', month:'2-digit', year:'numeric'}).formatToParts(d);
+    var o = {}; parts.forEach(function(p){o[p.type]=p.value;});
+    return Number(o.day) + ' ' + AR_MONTHS[Number(o.month)-1] + ' ' + o.year;
+  }
+  function cairoClock(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    var h = Number(new Intl.DateTimeFormat('en-GB', {timeZone:'Africa/Cairo', hour:'2-digit', hour12:false}).format(d));
+    var m = new Intl.DateTimeFormat('en-GB', {timeZone:'Africa/Cairo', minute:'2-digit'}).format(d);
+    var suffix = h < 12 ? 'ص' : 'م';
+    var h12 = h % 12 || 12;
+    return h12 + ':' + m + ' ' + suffix;
+  }
+  function cairoFull(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    return arabicDate(iso) + '، ' + cairoClock(iso);
+  }
+
+  function card(f) {
+    var kind = f.ok ? (f.status_kind || 'unknown') : (f.status_kind || 'unknown');
+    var label = f.status_label || 'غير معروفة';
+    var dep = f.sched_dep || '—', arr = f.sched_arr || '—';
+    var depExtra = f.act_dep ? '<span class="sub">الفعلي <b>' + esc(f.act_dep) + '</b></span>'
+                : (f.est_dep ? '<span class="sub">المتوقع <b>' + esc(f.est_dep) + '</b></span>' : '');
+    var arrExtra = f.act_arr ? '<span class="sub">الفعلي <b>' + esc(f.act_arr) + '</b></span>'
+                : (f.est_arr ? '<span class="sub">المتوقع <b>' + esc(f.est_arr) + '</b></span>' : '');
+
+    var warn = '';
+    if (!f.ok) {
+      warn = '<div class="warn">' + svg('<path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 2.5 17a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>', 15) +
+        '<span>تعذّر الفحص في آخر محاولة' +
+        (f.last_ok_at ? ' — هذه آخر حالة معروفة من ' + esc(cairoFull(f.last_ok_at)) : ' — ولا توجد حالة محفوظة بعد') +
+        (f.error ? '<br><span style="opacity:.85">' + esc(f.error) + '</span>' : '') + '</span></div>';
+    }
+
+    var fromCity = f.from_city || '—';
+    var toCity = f.to_city || '—';
+
+    return '<article class="card" data-airline="' + esc(f.airline) + '">' +
+      '<div class="card-head">' +
+        '<div class="airline"><span class="code">' + esc(f.airline) + '</span>' +
+          '<span class="name">' + esc(f.airline_name) + '<small>' + esc(f.airline_name_en) + '</small></span></div>' +
+        '<div class="flightno"><b>' + esc(f.flight) + '</b><span>' + esc(arabicDate(f.date + 'T12:00:00+02:00')) + '</span></div>' +
+      '</div>' +
+      '<div class="route">' +
+        '<div class="end from"><b>' + esc(fromCity) + '</b><small>' + esc(f.from_airport || '') + '</small></div>' +
+        '<div class="arrow">' + svg('<path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>', 20) + '</div>' +
+        '<div class="end to"><b>' + esc(toCity) + '</b><small>' + esc(f.to_airport || '') + '</small></div>' +
+      '</div>' +
+      '<div class="times">' +
+        '<div class="time"><span class="lbl">المغادرة المجدولة</span><span class="big">' + esc(dep) + '</span>' + depExtra + '</div>' +
+        '<div class="time"><span class="lbl">الوصول المجدول</span><span class="big">' + esc(arr) + '</span>' + arrExtra + '</div>' +
+      '</div>' +
+      '<div class="status" data-kind="' + esc(kind) + '">' + svg(ICONS[kind] || ICONS.unknown, 22) +
+        '<span>' + esc(label) + '</span>' +
+        (f.status_raw && f.status_raw.toLowerCase() !== String(label).toLowerCase()
+          ? '<span class="raw">' + esc(f.status_raw) + '</span>' : '') +
+      '</div>' +
+      warn +
+      '<div class="card-foot">' +
+        '<span>' + (f.ok ? 'آخر فحص ناجح: ' + esc(cairoFull(f.last_ok_at || f.checked_at))
+                         : (f.last_ok_at ? 'آخر فحص ناجح: ' + esc(cairoFull(f.last_ok_at)) : 'لم ينجح أي فحص بعد')) + '</span>' +
+        '<a href="' + esc(f.source_url) + '" target="_blank" rel="noopener">صفحة الشركة ↗</a>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function setText(id, v) { document.getElementById(id).textContent = v; }
+
+  function render(data) {
+    var flights = (data && data.flights) || [];
+    var cards = document.getElementById('cards');
+    if (!flights.length) {
+      cards.innerHTML = '<div class="empty" style="grid-column:1/-1">' +
+        '<h3>لم تُضف أي رحلة بعد</h3><p>أضف رقم الرحلة وتاريخها من صفحة الإضافة، وستظهر هنا مع أول تحديث.</p>' +
+        '<a class="btn-gold" href="add.html">إضافة رحلة</a></div>';
+      setText('mTotal', '0'); setText('mAir', '0'); setText('mLate', '0');
+    } else {
+      cards.innerHTML = flights.map(card).join('');
+      var air = flights.filter(function (f) { return f.ok && f.status_kind === 'in_air'; }).length;
+      var late = flights.filter(function (f) { return f.ok && (f.status_kind === 'delayed' || f.status_kind === 'cancelled'); }).length;
+      setText('mTotal', String(flights.length));
+      setText('mAir', String(air));
+      setText('mLate', String(late));
+    }
+    var chip = document.getElementById('liveChip');
+    var okCount = flights.filter(function (f) { return f.ok; }).length;
+    if (data && data.generated_at) {
+      var when = cairoFull(data.generated_at);
+      document.getElementById('liveText').textContent = 'آخر تحديث: ' + when + ' (القاهرة)';
+      chip.classList.toggle('stale', okCount === 0 && flights.length > 0);
+      setText('subLine', 'آخر تشغيل للفاحص: ' + when + ' بتوقيت القاهرة · ' + okCount + ' من ' + flights.length + ' رحلة قُرئت من موقع الشركة.');
+    } else {
+      document.getElementById('liveText').textContent = 'لا يوجد ملف حالة بعد — يظهر بعد أول تشغيل تلقائي';
+      chip.classList.add('stale');
+    }
+  }
+
+  function load(showSpin) {
+    var icon = document.getElementById('refreshIcon');
+    if (showSpin && icon) icon.classList.add('spin');
+    fetch('data/status.json?t=' + Date.now(), {cache: 'no-store'})
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (data) { render(data); })
+      .catch(function () {
+        document.getElementById('liveText').textContent = 'تعذّر تحميل ملف الحالة الآن';
+        document.getElementById('liveChip').classList.add('stale');
+      })
+      .finally(function () { if (icon) icon.classList.remove('spin'); });
+  }
+
+  document.getElementById('refreshBtn').addEventListener('click', function () { load(true); });
+  load(false);
+  setInterval(function () { load(false); }, 180000);
+})();
+</script>
+</body>
+</html>
