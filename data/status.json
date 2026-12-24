@@ -1,0 +1,55 @@
+{
+  "generated_at": "2026-12-24T12:51:00Z",
+  "generated_at_cairo": "24 ديسمبر 2026، 2:51 م",
+  "flights": [
+    {
+      "flight": "MS81",
+      "airline": "MS",
+      "airline_name": "مصر للطيران",
+      "airline_name_en": "EgyptAir",
+      "date": "2026-12-24",
+      "source_url": "https://www.egyptair.com/en/fly/Pages/flight-status.aspx",
+      "ok": true,
+      "checked_at": "2026-12-24T12:50:49Z",
+      "error": null,
+      "status_kind": "on_time",
+      "status_label": "في الموعد",
+      "status_raw": "On Time",
+      "from_city": "أسوان",
+      "from_airport": "مطار أسوان الدولي",
+      "to_city": "القاهرة",
+      "to_airport": "مطار القاهرة الدولي",
+      "sched_dep": "05:00",
+      "act_dep": "&nbsp;",
+      "sched_arr": "06:25",
+      "act_arr": "&nbsp;",
+      "flight_display": "MS 081",
+      "found": true,
+      "last_ok_at": "2026-12-24T12:50:49Z"
+    },
+    {
+      "flight": "SM98",
+      "airline": "SM",
+      "airline_name": "إير كايرو",
+      "airline_name_en": "Air Cairo",
+      "date": "2026-12-24",
+      "source_url": "https://aircairo.com/en-eg/flight-status",
+      "ok": false,
+      "checked_at": "2026-12-24T12:50:54Z",
+      "error": "إير كايرو: البحث عن الحالة محمي بـ reCAPTCHA ولا يمكن قراءته آلياً",
+      "error_code": "aircairo_captcha"
+    },
+    {
+      "flight": "NP81",
+      "airline": "NP",
+      "airline_name": "النيل للطيران",
+      "airline_name_en": "Nile Air",
+      "date": "2026-12-24",
+      "source_url": "https://www.nileair.com/",
+      "ok": false,
+      "checked_at": "2026-12-24T12:50:57Z",
+      "error": "النيل للطيران: جدار حماية Imperva يرفض القراءة الآلية",
+      "error_code": "nileair_bot_wall"
+    }
+  ]
+}
