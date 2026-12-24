@@ -112,6 +112,7 @@ main{padding:26px 0 46px}
 .status[data-kind="delayed"]{background:var(--late-bg);color:var(--late);border-color:#f2e2b6}
 .status[data-kind="cancelled"]{background:var(--cancel-bg);color:var(--cancel);border-color:#f3d2d2}
 .status[data-kind="scheduled"]{background:var(--sched-bg);color:var(--sched);border-color:#dde5ef}
+.status[data-kind="departed"]{background:var(--air-bg);color:var(--air);border-color:#d3e4f8}
 .status[data-kind="unknown"]{background:#f1f3f6;color:#5b6a7d;border-color:#e2e7ee}
 .status .raw{font-size:11px;font-weight:600;opacity:.75;margin-inline-start:auto;direction:ltr}
 
@@ -231,6 +232,7 @@ main{padding:26px 0 46px}
     scheduled: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     in_air: '<path d="M2 16l20-6-3 6 3 4-20-4z"/>',
     landed: '<path d="M3 20h18"/><path d="M5 16l14-4-2 4z"/>',
+    departed: '<path d="M3 20h18"/><path d="M4 17l13-9 3 3-13 6z"/>',
     delayed: '<circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5h.01"/>',
     cancelled: '<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
     unknown: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 17h.01"/>'
@@ -325,8 +327,8 @@ main{padding:26px 0 46px}
       '</div>' +
       warn +
       '<div class="card-foot">' +
-        '<span>' + (f.ok ? (f.source_note === 'browser' ? 'قُرئت بالمتصفح: ' : 'آخر فحص ناجح: ') + esc(cairoFull(f.last_ok_at || f.checked_at))
-                         : (f.last_ok_at ? 'آخر فحص ناجح: ' + esc(cairoFull(f.last_ok_at)) : 'لم ينجح أي فحص بعد')) + '</span>' +
+        '<span>' + (f.ok ? (f.source_note === 'browser' ? 'المصدر: قراءة يدوية بمتصفح حقيقي على موقع ' + esc(f.airline_name) + ' — ' : 'المصدر: فحص آلي مباشر لموقع ' + esc(f.airline_name) + ' — ') + esc(cairoFull(f.last_ok_at || f.checked_at))
+                         : (f.last_ok_at ? 'آخر قراءة حقيقية (' + (f.source_note === 'browser' ? 'بالمتصفح' : 'آلية') + ') على موقع ' + esc(f.airline_name) + ': ' + esc(cairoFull(f.last_ok_at)) : 'لم تنجح أي قراءة بعد')) + '</span>' +
         '<a href="' + esc(f.source_url) + '" target="_blank" rel="noopener">صفحة الشركة ↗</a>' +
       '</div>' +
     '</article>';
