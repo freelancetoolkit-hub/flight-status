@@ -10,6 +10,7 @@
 - إذا فشل الفحص، نحتفظ بآخر حالة معروفة مع وقتها، ونعلن أن الفحص فشل.
 """
 import base64
+import html as htmllib
 import json
 import os
 import re
@@ -214,7 +215,8 @@ def fetch_egyptair(http, flight_number, date_str):
     rows = re.findall(r"<tr>(.*?)</tr>", table.group(1), re.S)
     for row in rows:
         cells = [re.sub(r"<[^>]+>", " ", c) for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
-        cells = [re.sub(r"\s+", " ", c).replace("\xa0", " ").strip() for c in cells]
+        cells = [re.sub(r"\s+", " ", htmllib.unescape(c)).replace("\xa0", " ").strip() for c in cells]
+        cells = ["" if c in ("&nbsp;", "nbsp;") else c for c in cells]
         if len(cells) < 10 or not cells[0].upper().startswith("MS"):
             continue
         dep_city, dep_airport = split_city_airport(cells[4])
