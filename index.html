@@ -347,7 +347,7 @@ main{padding:26px 0 46px}
       var when = cairoFull(data.generated_at);
       document.getElementById('liveText').textContent = 'آخر تحديث: ' + when + ' (القاهرة)';
       chip.classList.toggle('stale', okCount === 0 && flights.length > 0);
-      setText('subLine', 'آخر تشغيل للفاحص: ' + when + ' بتوقيت القاهرة · ' + okCount + ' من ' + flights.length + ' رحلة قُرئت من موقع الشركة.');
+      setText('subLine', 'آخر تشغيل للفاحص: ' + when + ' بتوقيت القاهرة · الرحلات التي نجح فحصها: ' + okCount + ' من ' + flights.length + '.');
     } else {
       document.getElementById('liveText').textContent = 'لا يوجد ملف حالة بعد — يظهر بعد أول تشغيل تلقائي';
       chip.classList.add('stale');
