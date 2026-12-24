@@ -1,0 +1,33 @@
+name: probe (temporary)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe endpoints from a runner
+        run: |
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
+          : > data/probe.txt
+          echo "date: $(date -u)" >> data/probe.txt
+          probe() {
+            code=$(curl -s -m 20 -A "$UA" -o /tmp/o -w '%{http_code} %{size_download}' "$1")
+            head=$(head -c 70 /tmp/o | tr -d '\n')
+            echo "$1 -> $code | $head" >> data/probe.txt
+          }
+          probe "https://www.aircairo.com/en-eg/flight-status"
+          probe "https://online.aircairo.com/booking/flight-status?lang=en"
+          probe "https://www.nileair.com/"
+          probe "https://book.nileair.com/plnext/NileAir/Override.action?UI_EMBEDDED_TRANSACTION=FlightStatusPopUp"
+          probe "https://www.egyptair.com/en/fly/Pages/flight-status.aspx"
+          cat data/probe.txt
+      - name: commit
+        run: |
+          git config user.name "probe-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -f data/probe.txt
+          git commit -m "probe results"
+          git push
