@@ -252,13 +252,13 @@ def fetch_aircairo(http, flight_number, date_str):
     url = AIRLINES["SM"]["status_url"]
     code, body, headers = http.request(url)
     if code in (403, 503) and ("Just a moment" in body or "cf-mitigated" in {k.lower() for k in headers}):
-        raise Blocked("aircairo_cloudflare", "إير كايرو: حماية Cloudflare ترفض القراءة الآلية (HTTP %s)" % code)
+        raise Blocked("aircairo_cloudflare", "موقع إير كايرو يمنع القراءة الآلية (حماية Cloudflare، HTTP %s)" % code)
     if code == 429:
         raise Blocked("aircairo_rate_limited", "إير كايرو: HTTP 429 (طلبات كثيرة)")
     if code != 200:
         raise Blocked("aircairo_unreachable", "إير كايرو: HTTP %s" % code)
     # الصفحة تصل أحياناً، لكن الاستعلام نفسه يمر عبر reCAPTCHA غير مرئي
-    raise Blocked("aircairo_captcha", "إير كايرو: البحث عن الحالة محمي بـ reCAPTCHA ولا يمكن قراءته آلياً")
+    raise Blocked("aircairo_captcha", "موقع إير كايرو يمنع القراءة الآلية (الاستعلام محمي بـ reCAPTCHA)")
 
 
 # -------------------------------------------------------------- النيل للطيران
@@ -283,7 +283,7 @@ def fetch_nileair(http, flight_number, date_str):
         raise Blocked("nileair_page_changed", "النيل للطيران: لم يُعطَ رابط الحالة")
     code, html, _ = http.request(popup, extra_headers={"Referer": "https://www.nileair.com/"})
     if "Pardon Our Interruption" in html or "Incapsula" in html:
-        raise Blocked("nileair_bot_wall", "النيل للطيران: جدار حماية Imperva يرفض القراءة الآلية")
+        raise Blocked("nileair_bot_wall", "موقع النيل للطيران يمنع القراءة الآلية (جدار حماية Imperva)")
     if code != 200:
         raise Blocked("nileair_unreachable", "النيل للطيران: HTTP %s" % code)
     text = re.sub(r"<[^>]+>", " ", html)
