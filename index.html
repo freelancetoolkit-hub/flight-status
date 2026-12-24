@@ -124,6 +124,11 @@ main{padding:26px 0 46px}
 .warn svg{flex:none;margin-top:2px}
 
 .empty{background:var(--paper);border:1px dashed #cfd8e5;border-radius:20px;padding:34px 22px;text-align:center}
+.blocked{display:flex;gap:11px;align-items:flex-start;background:#f7f8fb;border:1px solid #e6ebf3;
+  border-radius:14px;padding:14px 15px;color:#3c4c62}
+.blocked svg{flex:none;margin-top:3px;color:#8b9aae}
+.blocked b{display:block;font-size:14.5px;font-weight:800;margin-bottom:3px;color:var(--ink)}
+.blocked span{display:block;font-size:12.5px;color:#5c6c81;line-height:1.75}
 .empty h3{margin:0 0 6px;font-size:18px}
 .empty p{margin:0 0 16px;color:var(--muted);font-size:13.5px}
 .foot{padding:24px 0 40px;color:var(--muted);font-size:12px;text-align:center;line-height:1.9}
@@ -262,6 +267,21 @@ main{padding:26px 0 46px}
   function card(f) {
     var kind = f.ok ? (f.status_kind || 'unknown') : (f.status_kind || 'unknown');
     var label = f.status_label || 'غير معروفة';
+    var head = '<div class="card-head">' +
+        '<div class="airline"><span class="code">' + esc(f.airline) + '</span>' +
+          '<span class="name">' + esc(f.airline_name) + '<small>' + esc(f.airline_name_en) + '</small></span></div>' +
+        '<div class="flightno"><b>' + esc(f.flight) + '</b><span>' + esc(arabicDate(f.date + 'T12:00:00+02:00')) + '</span></div>' +
+      '</div>';
+
+    if (!f.ok && !f.from_city) {
+      return '<article class="card" data-airline="' + esc(f.airline) + '">' + head +
+        '<div class="blocked">' + svg('<path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 2.5 17a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>', 20) +
+          '<div><b>الحالة تُقرأ يدوياً من موقع الشركة</b><span>' + esc(f.error || 'موقع الشركة يمنع القراءة الآلية.') + '</span></div></div>' +
+        '<div class="card-foot"><span>لم ينجح أي فحص آلي بعد</span>' +
+          '<a href="' + esc(f.source_url) + '" target="_blank" rel="noopener">افتح صفحة الشركة ↗</a></div>' +
+      '</article>';
+    }
+
     var dep = f.sched_dep || '—', arr = f.sched_arr || '—';
     var depExtra = f.act_dep ? '<span class="sub">الفعلي <b>' + esc(f.act_dep) + '</b></span>'
                 : (f.est_dep ? '<span class="sub">المتوقع <b>' + esc(f.est_dep) + '</b></span>' : '');
@@ -279,12 +299,7 @@ main{padding:26px 0 46px}
     var fromCity = f.from_city || '—';
     var toCity = f.to_city || '—';
 
-    return '<article class="card" data-airline="' + esc(f.airline) + '">' +
-      '<div class="card-head">' +
-        '<div class="airline"><span class="code">' + esc(f.airline) + '</span>' +
-          '<span class="name">' + esc(f.airline_name) + '<small>' + esc(f.airline_name_en) + '</small></span></div>' +
-        '<div class="flightno"><b>' + esc(f.flight) + '</b><span>' + esc(arabicDate(f.date + 'T12:00:00+02:00')) + '</span></div>' +
-      '</div>' +
+    return '<article class="card" data-airline="' + esc(f.airline) + '">' + head +
       '<div class="route">' +
         '<div class="end from"><b>' + esc(fromCity) + '</b><small>' + esc(f.from_airport || '') + '</small></div>' +
         '<div class="arrow">' + svg('<path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>', 20) + '</div>' +
