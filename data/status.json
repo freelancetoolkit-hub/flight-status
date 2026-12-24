@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-24T13:06:06Z",
-  "generated_at_cairo": "24 ديسمبر 2026، 3:06 م",
+  "generated_at": "2026-12-24T13:50:54Z",
+  "generated_at_cairo": "24 ديسمبر 2026، 3:50 م",
   "flights": [
     {
       "flight": "MS81",
@@ -10,7 +10,7 @@
       "date": "2026-12-24",
       "source_url": "https://www.egyptair.com/en/fly/Pages/flight-status.aspx",
       "ok": true,
-      "checked_at": "2026-12-24T13:05:55Z",
+      "checked_at": "2026-12-24T13:50:42Z",
       "error": null,
       "status_kind": "on_time",
       "status_label": "في الموعد",
@@ -24,7 +24,7 @@
       "act_dep": "",
       "act_arr": "",
       "found": true,
-      "last_ok_at": "2026-12-24T13:05:55Z",
+      "last_ok_at": "2026-12-24T13:50:42Z",
       "flight_display": "MS 081"
     },
     {
@@ -35,7 +35,7 @@
       "date": "2026-12-24",
       "source_url": "https://aircairo.com/en-eg/flight-status",
       "ok": false,
-      "checked_at": "2026-12-24T13:06:00Z",
+      "checked_at": "2026-12-24T13:50:48Z",
       "error": "موقع إير كايرو يمنع القراءة الآلية (الاستعلام محمي بـ reCAPTCHA)",
       "error_code": "aircairo_captcha"
     },
@@ -47,7 +47,7 @@
       "date": "2026-12-24",
       "source_url": "https://www.nileair.com/",
       "ok": false,
-      "checked_at": "2026-12-24T13:06:03Z",
+      "checked_at": "2026-12-24T13:50:51Z",
       "error": "موقع النيل للطيران يمنع القراءة الآلية (جدار حماية Imperva)",
       "error_code": "nileair_bot_wall"
     }
