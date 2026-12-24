@@ -360,15 +360,15 @@ def main():
         }
         prev = prev_by_key.get((fl["flight"], fl["date"])) or {}
         if prev:
-            for key in ("status_kind", "status_label", "status_raw", "from_city", "from_airport",
+            for key in ("source_note", "status_kind", "status_label", "status_raw", "from_city", "from_airport",
                         "to_city", "to_airport", "sched_dep", "sched_arr", "est_dep", "est_arr",
                         "act_dep", "act_arr", "found"):
                 if key in prev:
                     record[key] = prev[key]
             if prev.get("last_ok_at"):
                 record["last_ok_at"] = prev["last_ok_at"]
-            if prev.get("ok"):
-                record["ok"] = True
+            # لا نعلن الحالة المحفوظة حالة حالية: تبقى ok=false حتى ينجح فحص هذه المرة،
+            # فتعرض الصفحة وقت آخر قراءة حقيقية مع تنبيه أن الفحص الأخير فشل.
 
         if fl["airline"] in blocked_airlines:
             record["error"] = blocked_airlines[fl["airline"]]
