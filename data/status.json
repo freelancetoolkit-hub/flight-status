@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T16:20:00Z",
+  "generated_at": "2026-12-25T16:20:46Z",
   "generated_at_cairo": "25 ديسمبر 2026، 6:20 م",
   "flights": [
     {
@@ -10,10 +10,9 @@
       "date": "2026-12-26",
       "source_url": "https://www.egyptair.com/en/fly/Pages/flight-status.aspx",
       "ok": true,
-      "source_note": "browser",
-      "checked_at": "2026-12-25T16:13:04Z",
-      "last_ok_at": "2026-12-25T16:13:04Z",
+      "checked_at": "2026-12-25T16:20:37Z",
       "error": null,
+      "source_note": "browser",
       "status_kind": "on_time",
       "status_label": "في الموعد",
       "status_raw": "On Time",
@@ -26,6 +25,7 @@
       "act_dep": "",
       "act_arr": "",
       "found": true,
+      "last_ok_at": "2026-12-25T16:20:37Z",
       "flight_display": "MS 081"
     },
     {
@@ -34,12 +34,11 @@
       "airline_name": "إير كايرو",
       "airline_name_en": "Air Cairo",
       "date": "2026-12-26",
-      "source_url": "https://online.aircairo.com/booking/flight-status?lang=en",
-      "ok": true,
+      "source_url": "https://aircairo.com/en-eg/flight-status",
+      "ok": false,
+      "checked_at": "2026-12-25T16:20:42Z",
+      "error": "موقع إير كايرو يمنع القراءة الآلية (الاستعلام محمي بـ reCAPTCHA)",
       "source_note": "browser",
-      "checked_at": "2026-12-25T16:16:24Z",
-      "last_ok_at": "2026-12-25T16:16:24Z",
-      "error": null,
       "status_kind": "unknown",
       "status_label": "لا حالة ليوم 26 ديسمبر",
       "status_raw": "إير كايرو تعرض الرحلة يوم الأحد 27 ديسمبر 2026: 10:40 ← 12:00",
@@ -52,7 +51,8 @@
       "act_dep": "",
       "act_arr": "",
       "found": true,
-      "flight_display": "SM 098"
+      "last_ok_at": "2026-12-25T16:16:24Z",
+      "error_code": "aircairo_captcha"
     },
     {
       "flight": "NP81",
@@ -61,11 +61,10 @@
       "airline_name_en": "Nile Air",
       "date": "2026-12-26",
       "source_url": "https://www.nileair.com/",
-      "ok": true,
+      "ok": false,
+      "checked_at": "2026-12-25T16:20:44Z",
+      "error": "موقع النيل للطيران يمنع القراءة الآلية (جدار حماية Imperva)",
       "source_note": "browser",
-      "checked_at": "2026-12-25T16:19:03Z",
-      "last_ok_at": "2026-12-25T16:19:03Z",
-      "error": null,
       "status_kind": "scheduled",
       "status_label": "لا حالة قبل يوم الإقلاع",
       "status_raw": "Flight status information is available only on the day of departure.",
@@ -78,7 +77,8 @@
       "act_dep": "",
       "act_arr": "",
       "found": true,
-      "flight_display": "NP 081"
+      "last_ok_at": "2026-12-25T16:19:03Z",
+      "error_code": "nileair_bot_wall"
     }
   ]
 }
