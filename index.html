@@ -87,6 +87,7 @@ main{padding:26px 0 46px}
 .flightno{text-align:left;flex:none}
 .flightno b{display:block;font-size:19px;font-weight:800;letter-spacing:.4px;direction:ltr}
 .flightno span{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
+.flightno .date-badge{display:inline-block;margin-top:5px;background:#eef2f8;border:1px solid #d9e2ef;color:#1d3350;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:800;white-space:nowrap}
 
 .route{display:flex;align-items:center;gap:10px;background:#f8f9fc;border:1px solid #edf0f6;
   border-radius:14px;padding:11px 13px}
@@ -272,13 +273,20 @@ main{padding:26px 0 46px}
     return arabicDate(iso) + '، ' + cairoClock(iso);
   }
 
+  function arabicWeekday(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    try { return new Intl.DateTimeFormat('ar-EG', {timeZone:'Africa/Cairo', weekday:'long'}).format(d); } catch (e) { return ''; }
+  }
+
   function card(f) {
     var kind = f.ok ? (f.status_kind || 'unknown') : (f.status_kind || 'unknown');
     var label = f.status_label || 'غير معروفة';
     var head = '<div class="card-head">' +
         '<div class="airline"><span class="code">' + esc(f.airline) + '</span>' +
           '<span class="name">' + esc(f.airline_name) + '<small>' + esc(f.airline_name_en) + '</small></span></div>' +
-        '<div class="flightno"><b>' + esc(f.flight) + '</b><span>' + esc(arabicDate(f.date + 'T12:00:00+02:00')) + '</span></div>' +
+        '<div class="flightno"><b>' + esc(f.flight) + '</b><span class="date-badge">' + esc(arabicWeekday(f.date + 'T12:00:00+02:00') + ' ' + arabicDate(f.date + 'T12:00:00+02:00')) + '</span></div>' +
       '</div>';
 
     if (!f.ok && !f.from_city) {
