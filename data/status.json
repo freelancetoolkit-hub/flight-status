@@ -10,9 +10,8 @@
       "date": "2026-12-26",
       "source_url": "https://www.egyptair.com/en/fly/Pages/flight-status.aspx",
       "ok": true,
-      "checked_at": "2026-12-25T16:20:37Z",
+      "checked_at": "2026-12-25T16:13:04Z",
       "error": null,
-      "source_note": "browser",
       "status_kind": "on_time",
       "status_label": "في الموعد",
       "status_raw": "On Time",
@@ -25,7 +24,7 @@
       "act_dep": "",
       "act_arr": "",
       "found": true,
-      "last_ok_at": "2026-12-25T16:20:37Z",
+      "last_ok_at": "2026-12-25T16:13:04Z",
       "flight_display": "MS 081"
     },
     {
