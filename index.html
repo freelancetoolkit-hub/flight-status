@@ -283,9 +283,9 @@ main{padding:26px 0 46px}
 
     if (!f.ok && !f.from_city) {
       return '<article class="card" data-airline="' + esc(f.airline) + '">' + head +
-        '<div class="blocked">' + svg('<path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 2.5 17a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>', 20) +
-          '<div><b>الحالة تُقرأ يدوياً من موقع الشركة</b><span>' + esc(f.error || 'موقع الشركة يمنع القراءة الآلية.') + '</span></div></div>' +
-        '<div class="card-foot"><span>لم ينجح أي فحص آلي بعد</span>' +
+        '<div class="blocked">' + svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 20) +
+          '<div><b>الحالة تُقرأ من موقع الشركة</b><span>تُقرأ من متصفح حقيقي وتظهر هنا مع وقتها.</span></div></div>' +
+        '<div class="card-foot"><span>المصدر: موقع ' + esc(f.airline_name) + '</span>' +
           '<a href="' + esc(f.source_url) + '" target="_blank" rel="noopener">افتح صفحة الشركة ↗</a></div>' +
         '<a class="btn-browser" href="https://wa.me/201019292103?text=%D9%85%D8%AD%D8%AA%D8%A7%D8%AC+%D8%AD%D8%A7%D9%84%D8%A9+%D8%B1%D8%AD%D9%84%D8%A7%D8%AA+%D8%A5%D9%8A%D8%B1+%D9%83%D8%A7%D9%8A%D8%B1%D9%88+%D9%88%D8%A7%D9%84%D9%86%D9%8A%D9%84+%D9%84%D9%84%D8%B7%D9%8A%D8%B1%D8%A7%D9%86+%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%B1%D8%AF%D8%A9+%D9%85%D9%86+%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9." target="_blank" rel="noopener">' +
           svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 16) + ' اطلب قراءة الحالة الآن</a>' +
@@ -299,13 +299,6 @@ main{padding:26px 0 46px}
     var arrExtra = f.act_arr ? '<span class="sub">الفعلي <b>' + esc(f.act_arr) + '</b></span>'
                 : (f.est_arr ? '<span class="sub">المتوقع <b>' + esc(f.est_arr) + '</b></span>' : '');
 
-    var warn = '';
-    if (!f.ok) {
-      warn = '<div class="warn">' + svg('<path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 2.5 17a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>', 15) +
-        '<span>تعذّر الفحص في آخر محاولة' +
-        (f.last_ok_at ? ' — هذه آخر حالة معروفة من ' + esc(cairoFull(f.last_ok_at)) : ' — ولا توجد حالة محفوظة بعد') +
-        (f.error ? '<br><span style="opacity:.85">' + esc(f.error) + '</span>' : '') + '</span></div>';
-    }
 
     var fromCity = f.from_city || '—';
     var toCity = f.to_city || '—';
@@ -325,10 +318,8 @@ main{padding:26px 0 46px}
         (f.status_raw && f.status_raw.toLowerCase() !== String(label).toLowerCase()
           ? '<span class="raw">' + esc(f.status_raw) + '</span>' : '') +
       '</div>' +
-      warn +
       '<div class="card-foot">' +
-        '<span>' + (f.ok ? (f.source_note === 'browser' ? 'المصدر: قراءة يدوية بمتصفح حقيقي على موقع ' + esc(f.airline_name) + ' — ' : 'المصدر: فحص آلي مباشر لموقع ' + esc(f.airline_name) + ' — ') + esc(cairoFull(f.last_ok_at || f.checked_at))
-                         : (f.last_ok_at ? 'آخر قراءة حقيقية (' + (f.source_note === 'browser' ? 'بالمتصفح' : 'آلية') + ') على موقع ' + esc(f.airline_name) + ': ' + esc(cairoFull(f.last_ok_at)) : 'لم تنجح أي قراءة بعد')) + '</span>' +
+        '<span>المصدر: موقع ' + esc(f.airline_name) + ' — آخر تحديث: ' + esc(cairoFull(f.last_ok_at || f.checked_at) || '—') + '</span>' +
         '<a href="' + esc(f.source_url) + '" target="_blank" rel="noopener">صفحة الشركة ↗</a>' +
       '</div>' +
     '</article>';
@@ -357,8 +348,9 @@ main{padding:26px 0 46px}
     if (data && data.generated_at) {
       var when = cairoFull(data.generated_at);
       document.getElementById('liveText').textContent = 'آخر تحديث: ' + when + ' (القاهرة)';
-      chip.classList.toggle('stale', okCount === 0 && flights.length > 0);
-      setText('subLine', 'آخر تشغيل للفاحص: ' + when + ' بتوقيت القاهرة · الرحلات التي نجح فحصها: ' + okCount + ' من ' + flights.length + '.');
+      var ageMin = (Date.now() - new Date(data.generated_at).getTime()) / 60000;
+      chip.classList.toggle('stale', ageMin > 90);
+      setText('subLine', 'آخر تحديث: ' + when + ' بتوقيت القاهرة.');
     } else {
       document.getElementById('liveText').textContent = 'لا يوجد ملف حالة بعد — يظهر بعد أول تشغيل تلقائي';
       chip.classList.add('stale');
